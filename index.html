@@ -4,299 +4,502 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Herava AI | AI solutions and apps</title>
-  <meta name="description" content="Herava AI builds AI solutions and apps for businesses, including Ardivo, a free app for Salesforce that seals tamper-evident PDF snapshots of records." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Herava AI builds AI solutions and apps for businesses, including Ardivo, a free app for Salesforce that seals tamper-evident PDF snapshots of records, and Remorrow for iPhone." />
+  <meta name="theme-color" content="#0b0a09" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="Heravaailogo.png">
+  <script>document.documentElement.classList.add('js')</script>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    :root {
+      --bg: #0b0a09;
+      --bg-2: #12100e;
+      --bg-3: #191613;
+      --ivory: #f3ede2;
+      --muted: #a39b8c;
+      --dim: #6f685d;
+      --gold: #c9a96e;
+      --gold-2: #e6d3a8;
+      --line: rgba(201, 169, 110, 0.22);
+      --line-soft: rgba(243, 237, 226, 0.08);
+      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --ease: cubic-bezier(.2, .7, .1, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: #fdf8f2; color: #111; line-height: 1.6; }
-    a { color: #1a73e8; }
-
-    header {
-      position: sticky; top: 0; z-index: 999;
-      background: #fff; padding: 16px 40px;
-      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
-      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    body {
+      background: var(--bg); color: var(--ivory);
+      font-family: var(--sans); font-weight: 300; line-height: 1.7;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111; }
-    .brand img { width: 36px; height: 36px; border-radius: 8px; }
-    .brand span { font-size: 22px; font-weight: 700; }
-    nav a { margin-left: 26px; color: #222; text-decoration: none; font-weight: 500; transition: color 0.3s; }
-    nav a:hover { color: #1a73e8; }
-
-    .hero {
-      padding: 100px 40px 70px;
-      background: linear-gradient(135deg, #0f0f0f, #1e1e1e);
-      color: #fff; text-align: center;
+    body::before { /* fine film grain */
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .hero h1 { font-size: 48px; line-height: 1.15; margin-bottom: 20px; }
-    .hero p { font-size: 18px; max-width: 720px; margin: 0 auto 30px; color: #ddd; }
-    .hero .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--gold); color: var(--bg); }
 
-    .cta {
-      display: inline-block; background: #1a73e8; padding: 15px 30px;
-      color: #fff; font-weight: 600; border: none; border-radius: 8px;
-      cursor: pointer; text-decoration: none; transition: background 0.3s;
-    }
-    .cta:hover { background: #125ac4; }
-    .cta.ghost { background: transparent; border: 1px solid #555; }
-    .cta.ghost:hover { background: #2a2a2a; }
-
-    section.block { padding: 70px 40px; }
-    section.block.alt { background: #fff; }
-    .inner { max-width: 1100px; margin: 0 auto; }
-    h2 { font-size: 36px; margin-bottom: 14px; color: #222; line-height: 1.2; }
-    .lead { font-size: 18px; color: #444; max-width: 760px; margin-bottom: 30px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
     .eyebrow {
-      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; color: #1a73e8; margin-bottom: 10px;
+      font-size: 11px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--gold);
+      display: inline-flex; align-items: center; gap: 14px;
+    }
+    .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--gold); opacity: .7; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.05; }
+    em { font-style: italic; color: var(--gold-2); }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background .5s var(--ease), border-color .5s var(--ease), padding .5s var(--ease);
+      border-bottom: 1px solid transparent; padding: 26px 0;
+    }
+    header.scrolled { background: rgba(11, 10, 9, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line-soft); padding: 16px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand svg { width: 34px; height: 34px; }
+    .brand span { font-family: var(--serif); font-size: 21px; letter-spacing: .28em; text-transform: uppercase; }
+    .brand small { font-family: var(--sans); font-size: 10px; letter-spacing: .3em; color: var(--gold); margin-left: 2px; }
+    nav { display: flex; align-items: center; gap: 38px; }
+    nav a { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+    nav a:hover { color: var(--ivory); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px;
+      font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+      border: 1px solid var(--gold); color: var(--bg); background: var(--gold);
+      transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; cursor: pointer;
+    }
+    .btn:hover { background: var(--gold-2); border-color: var(--gold-2); }
+    .btn.ghost { background: transparent; color: var(--ivory); border-color: var(--line); }
+    .btn.ghost:hover { border-color: var(--gold); color: var(--gold-2); }
+    .btn .arrow { transition: transform .4s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    nav .btn { padding: 11px 22px; color: var(--ivory); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 160px 0 120px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 900px; height: 900px; right: -260px; top: -200px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(201,169,110,.16), rgba(201,169,110,.04) 60%, transparent);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+    @keyframes drift { to { transform: translate(-120px, 80px) scale(1.08); } }
+    .rings { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: 520px; height: 520px; opacity: .55; pointer-events: none; }
+    .rings circle { fill: none; stroke: var(--gold); stroke-width: .6; }
+    .rings .spin { transform-origin: 50% 50%; animation: spin 90s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero .wrap { position: relative; z-index: 1; width: 100%; }
+    .hero h1 { font-size: clamp(56px, 9vw, 132px); margin: 34px 0 34px; max-width: 11ch; }
+    .hero p.sub { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 52px; }
+    .hero .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-foot {
+      position: absolute; left: 0; right: 0; bottom: 38px; z-index: 1;
+      font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim);
+    }
+    .hero-foot .wrap { display: flex; justify-content: space-between; }
+    .hero-foot b { color: var(--gold); font-weight: 400; margin: 0 14px; }
+
+    /* ---------- Sections ---------- */
+    section { position: relative; padding: 150px 0; }
+    .head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 80px; }
+    .head h2 { font-size: clamp(44px, 5.6vw, 80px); margin-top: 22px; }
+    .head p { color: var(--muted); font-size: 17px; max-width: 460px; justify-self: end; }
+
+    /* Manifesto */
+    .manifesto { padding: 170px 0; text-align: center; background: var(--bg-2); border-block: 1px solid var(--line-soft); }
+    .manifesto blockquote {
+      font-family: var(--serif); font-size: clamp(30px, 3.6vw, 52px); line-height: 1.25; font-weight: 400;
+      max-width: 1000px; margin: 34px auto 0;
+    }
+    .manifesto cite { display: block; margin-top: 40px; font-style: normal; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+
+    /* Collection */
+    .collection { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .piece {
+      position: relative; padding: 56px 44px 52px; border-right: 1px solid var(--line-soft); min-height: 520px;
+      display: flex; flex-direction: column; transition: background .6s var(--ease);
+    }
+    .piece:last-child { border-right: 0; }
+    .piece::after { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--gold); transition: width .9s var(--ease); }
+    .piece:hover { background: var(--bg-2); }
+    .piece:hover::after { width: 100%; }
+    .piece .num { font-family: var(--serif); font-size: 15px; color: var(--gold); letter-spacing: .1em; }
+    .piece .plat { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); margin-top: 70px; }
+    .piece h3 { font-size: 56px; margin: 14px 0 20px; }
+    .piece p { color: var(--muted); font-size: 15px; }
+    .piece .status { margin-top: auto; padding-top: 40px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); display: flex; justify-content: space-between; align-items: center; }
+    .piece.soon h3 { color: var(--muted); font-style: italic; }
+    .piece.soon .status { color: var(--dim); }
+
+    /* Ardivo feature */
+    .feature { background: var(--bg-2); border-block: 1px solid var(--line-soft); }
+    .feature .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 100px; align-items: center; }
+    .feature h2 { font-size: clamp(48px, 5.4vw, 84px); margin: 22px 0 30px; }
+    .feature .lede { color: var(--muted); font-size: 17px; max-width: 520px; }
+    .steps { margin-top: 56px; border-top: 1px solid var(--line-soft); }
+    .steps li { list-style: none; display: grid; grid-template-columns: 70px 1fr; padding: 26px 0; border-bottom: 1px solid var(--line-soft); }
+    .steps .n { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--gold); line-height: 1.2; }
+    .steps h4 { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.2; margin-bottom: 4px; }
+    .steps p { color: var(--muted); font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+    .tags span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-soft); padding: 8px 14px; }
+
+    /* Certificate visual */
+    .cert-stage { position: relative; perspective: 1400px; }
+    .cert {
+      position: relative; background: linear-gradient(160deg, #f6f1e7, #ebe3d3); color: #1b1814;
+      padding: 54px 50px 46px; box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(201,169,110,.4);
+      transform: rotateY(-8deg) rotateX(4deg); transition: transform 1.2s var(--ease);
+    }
+    .cert-stage:hover .cert { transform: rotateY(0) rotateX(0); }
+    .cert::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(160, 128, 70, .45); pointer-events: none; }
+    .cert .c-eyebrow { font-family: var(--sans); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: #8a6d38; }
+    .cert h5 { font-family: var(--serif); font-size: 34px; font-weight: 500; margin: 12px 0 24px; line-height: 1.1; }
+    .cert .row { display: flex; justify-content: space-between; gap: 20px; font-size: 13px; padding: 10px 0; border-bottom: 1px solid rgba(27,24,20,.12); }
+    .cert .row span:first-child { color: #7a7266; }
+    .cert .hash { margin-top: 22px; padding-right: 96px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11px; line-height: 1.6; color: #5d554a; word-break: break-all; }
+    .cert .hash b { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #8a6d38; font-weight: 500; margin-bottom: 6px; }
+    .seal { position: absolute; right: -34px; bottom: -40px; width: 140px; height: 140px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+    .seal .ring { animation: spin 40s linear infinite; transform-origin: 70px 70px; }
+
+    /* Atelier */
+    .atelier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .craft { padding: 48px 40px 10px 0; }
+    .craft + .craft { padding-left: 40px; border-left: 1px solid var(--line-soft); }
+    .craft .roman { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 22px; }
+    .craft h3 { font-size: 36px; margin: 18px 0 14px; }
+    .craft p { color: var(--muted); font-size: 15px; }
+
+    /* Preview (demo) */
+    .preview { background: var(--bg-2); border-block: 1px solid var(--line-soft); }
+    .preview .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: start; }
+    .preview h2 { font-size: clamp(44px, 5vw, 72px); margin: 22px 0 24px; }
+    .preview .lede { color: var(--muted); font-size: 16px; max-width: 420px; }
+    .console { border: 1px solid var(--line); background: var(--bg); padding: 40px; }
+    .console .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .field { display: block; margin-bottom: 26px; }
+    .field.full { grid-column: 1 / -1; }
+    .field span { display: block; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+    .field input {
+      width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); color: var(--ivory);
+      font-family: var(--sans); font-size: 16px; font-weight: 300; padding: 8px 0 10px; outline: none; transition: border-color .3s;
+    }
+    .field input::placeholder { color: #4d473f; }
+    .field input:focus { border-color: var(--gold); }
+    #chat { margin-top: 30px; min-height: 120px; max-height: 320px; overflow-y: auto; border-top: 1px solid var(--line-soft); padding-top: 22px; }
+    #chat:empty::before { content: "Responses appear here."; color: #4d473f; font-size: 14px; }
+    .bubble { max-width: 88%; margin: 0 0 14px; padding: 14px 18px; font-size: 15px; }
+    .bubble.user { margin-left: auto; background: var(--bg-3); border: 1px solid var(--line-soft); }
+    .bubble.bot { border-left: 1px solid var(--gold); padding-left: 18px; color: var(--ivory); }
+    .bubble.loading { color: var(--dim); font-style: italic; }
+
+    /* Contact */
+    .contact { text-align: center; padding: 190px 0 170px; overflow: hidden; }
+    .contact::before {
+      content: ""; position: absolute; left: 50%; top: 55%; width: 1000px; height: 600px; transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(201,169,110,.12), transparent); pointer-events: none;
+    }
+    .contact h2 { font-size: clamp(56px, 8vw, 120px); margin: 30px 0 40px; position: relative; }
+    .contact .mail {
+      position: relative; display: inline-block; font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3vw, 40px); color: var(--gold-2);
+    }
+    .contact .mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--gold); transform: scaleX(.3); transition: transform .7s var(--ease); }
+    .contact .mail:hover::after { transform: scaleX(1); }
+    .details { position: relative; display: flex; justify-content: center; gap: 80px; margin-top: 90px; flex-wrap: wrap; }
+    .details div { text-align: left; }
+    .details dt { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .details dd { color: var(--muted); font-size: 15px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line-soft); padding: 60px 0 46px; font-size: 13px; color: var(--dim); }
+    footer .top { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+    footer nav a { font-size: 11px; }
+    footer .legal { margin-top: 40px; font-size: 11px; line-height: 1.8; color: #59534a; max-width: 900px; }
+
+    /* Reveal */
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal.d1 { transition-delay: .12s; } .js .reveal.d2 { transition-delay: .24s; } .js .reveal.d3 { transition-delay: .36s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
     }
 
-    .feature-list { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
-    .feature-item {
-      flex: 1 1 300px; background: #fff; padding: 24px; border-radius: 16px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); transition: transform 0.3s;
-    }
-    .alt .feature-item { background: #fdf8f2; }
-    .feature-item:hover { transform: translateY(-4px); }
-    .feature-item h3 { font-size: 18px; margin-bottom: 6px; }
-    .feature-item p { color: #444; font-size: 15px; }
-
-    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 30px; }
-    .step { position: relative; padding: 24px 24px 24px 70px; background: #fdf8f2; border-radius: 16px; }
-    .step::before {
-      counter-increment: step; content: counter(step);
-      position: absolute; left: 22px; top: 22px; width: 32px; height: 32px; border-radius: 50%;
-      background: #1a73e8; color: #fff; font-weight: 700; display: grid; place-items: center;
-    }
-    .step h3 { font-size: 17px; margin-bottom: 4px; }
-    .step p { color: #444; font-size: 15px; }
-
-    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .pill { background: #e8f0fe; color: #174ea6; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px; }
-
-    a.app-card { text-decoration: none; color: inherit; }
-    .app-card { display: flex; flex-direction: column; gap: 6px; }
-    .app-card .tag { font-size: 12px; font-weight: 600; color: #1a73e8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .app-card .more { margin-top: auto; padding-top: 10px; font-weight: 600; color: #1a73e8; font-size: 14px; }
-    .app-card.soon { opacity: 0.85; }
-    .app-card.soon .more { color: #888; }
-
-    .instruction { text-align: center; font-size: 16px; color: #555; margin-bottom: 20px; }
-
-    .chatbot-demo {
-      margin: 30px auto 0; background: #fff; padding: 30px; border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); max-width: 600px;
-    }
-    .chatbot-demo label { font-weight: 600; display: block; margin-top: 15px; }
-    .chatbot-demo input {
-      border: 1px solid #ccc; border-radius: 10px; padding: 12px; width: 100%;
-      margin-top: 8px; margin-bottom: 16px; font-size: 16px;
-    }
-    #chat {
-      margin-top: 20px; background: #f0f0f0; padding: 15px; border-radius: 10px;
-      min-height: 120px; max-height: 300px; overflow-y: auto;
-    }
-    .chat-bubble { margin: 10px 0; padding: 12px 15px; border-radius: 12px; max-width: 90%; }
-    .chat-bubble.user { background: #d1ffe6; text-align: right; margin-left: auto; }
-    .chat-bubble.bot { background: #fff; text-align: left; margin-right: auto; }
-    .loading { font-style: italic; color: #888; }
-
-    .contact-card {
-      max-width: 640px; margin: 10px auto 0; background: #fff; padding: 34px;
-      border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-    .contact-card dl { display: grid; grid-template-columns: 110px 1fr; gap: 12px 16px; margin-bottom: 24px; }
-    .contact-card dt { font-weight: 600; color: #555; }
-    .contact-card dd { color: #111; }
-
-    footer { padding: 34px 40px; background: #eee; font-size: 14px; color: #555; }
-    footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-    footer a { color: #333; margin-right: 18px; }
-    .legal { max-width: 1100px; margin: 18px auto 0; font-size: 12px; color: #777; }
-
-    @media (max-width: 720px) {
-      header { padding: 14px 20px; flex-direction: column; }
-      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
-      nav a { margin: 0; }
-      .feature-item { flex-basis: 100%; }
-      .hero { padding: 70px 22px 50px; }
-      .hero h1 { font-size: 34px; }
-      section.block { padding: 50px 22px; }
-      h2 { font-size: 28px; }
-      .contact-card dl { grid-template-columns: 1fr; gap: 2px 0; }
-      .contact-card dd { margin-bottom: 10px; }
+    @media (max-width: 980px) {
+      .wrap { padding: 0 26px; }
+      nav a:not(.btn) { display: none; }
+      .rings { width: 360px; height: 360px; right: -120px; opacity: .35; }
+      section { padding: 110px 0; }
+      .head, .feature .grid, .preview .grid { grid-template-columns: 1fr; gap: 50px; }
+      .head p { justify-self: start; }
+      .collection, .atelier-grid { grid-template-columns: 1fr; }
+      .piece { border-right: 0; border-bottom: 1px solid var(--line-soft); min-height: 0; padding: 46px 6px; }
+      .piece .plat { margin-top: 36px; }
+      .craft, .craft + .craft { padding: 40px 0; border-left: 0; border-bottom: 1px solid var(--line-soft); }
+      .cert { transform: none; padding: 40px 30px; }
+      .seal { width: 110px; height: 110px; right: -10px; bottom: -36px; }
+      .console { padding: 28px 22px; }
+      .console .fields { grid-template-columns: 1fr; }
+      .hero-foot .wrap { flex-direction: column; gap: 8px; }
+      .details { gap: 40px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="#top"><img src="Heravaailogo.png" alt=""><span>Herava AI</span></a>
-    <nav>
-      <a href="#products">Apps</a>
-      <a href="#services">AI Solutions</a>
-      <a href="#demo">Demo</a>
-      <a href="#contact">Contact</a>
-    </nav>
+
+  <header id="top-bar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Herava AI home">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <text x="20" y="27.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="#e6d3a8">H</text>
+        </svg>
+        <span>Herava<small>AI</small></span>
+      </a>
+      <nav>
+        <a href="#collection">Apps</a>
+        <a href="#ardivo">Ardivo</a>
+        <a href="#atelier">AI Solutions</a>
+        <a class="btn ghost" href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
+  <!-- HERO -->
   <section class="hero" id="top">
-    <h1>AI solutions and apps that do real work</h1>
-    <p>Herava AI builds custom AI automation for businesses and ships apps on the platforms they already use, starting with Salesforce.</p>
-    <div class="buttons">
-      <a class="cta" href="#products">See our apps</a>
-      <a class="cta ghost" href="#contact">Contact us</a>
+    <svg class="rings" viewBox="0 0 520 520" aria-hidden="true">
+      <circle cx="260" cy="260" r="258"/>
+      <circle cx="260" cy="260" r="200" opacity=".6"/>
+      <g class="spin">
+        <circle cx="260" cy="260" r="140" stroke-dasharray="2 10"/>
+        <circle cx="260" cy="2" r="3" fill="#c9a96e" stroke="none"/>
+      </g>
+      <circle cx="260" cy="260" r="80" opacity=".4"/>
+    </svg>
+    <div class="wrap">
+      <span class="eyebrow reveal">Herava AI &nbsp;·&nbsp; Charleston, SC</span>
+      <h1 class="reveal d1">Software, crafted to <em>endure.</em></h1>
+      <p class="sub reveal d2">We design AI solutions and apps with the care of fine craftsmanship. Each one is built for the platform it runs on and made to be trusted for years.</p>
+      <div class="actions reveal d3">
+        <a class="btn" href="#collection">View our apps <span class="arrow">&rarr;</span></a>
+        <a class="btn ghost" href="#contact">Work with us</a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="wrap">
+        <span>Salesforce<b>/</b>iPhone<b>/</b>Applied AI</span>
+        <span>Scroll</span>
+      </div>
     </div>
   </section>
 
-  <section class="block" id="products">
-    <div class="inner">
-      <span class="eyebrow">Apps</span>
-      <h2>Our apps</h2>
-      <p class="lead">Focused tools that solve one problem well, built natively for the platform they run on.</p>
-      <div class="feature-list">
-        <a class="feature-item app-card" href="#ardivo">
-          <span class="tag">Salesforce · Free</span>
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="wrap">
+      <span class="eyebrow reveal">Our philosophy</span>
+      <blockquote class="reveal d1">Most software is built to be replaced. We build the kind you <em>rely on</em>: quiet, exact, and still telling the truth years after it was made.</blockquote>
+      <cite class="reveal d2">Herava AI</cite>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow reveal">The collection</span>
+          <h2 class="reveal d1">Our <em>apps</em></h2>
+        </div>
+        <p class="reveal d2">A small, deliberate set of products. Each solves one problem completely and feels native to the platform it lives on.</p>
+      </div>
+
+      <div class="collection">
+        <a class="piece reveal" href="#ardivo">
+          <span class="num">N° 01</span>
+          <span class="plat">Salesforce &nbsp;·&nbsp; Free</span>
           <h3>Ardivo</h3>
-          <p>Seals a tamper-evident PDF of a record the moment it matters, so you can prove what was sent and when.</p>
-          <span class="more">Learn more &rarr;</span>
+          <p>The archive of truth. Seals a tamper-evident PDF of a record at the moment it matters, so you can always prove what was sent, and when.</p>
+          <span class="status">Coming soon to AppExchange <span>&rarr;</span></span>
         </a>
-        <div class="feature-item app-card soon">
-          <span class="tag">Salesforce</span>
-          <h3>More apps for Salesforce</h3>
-          <p>We're building more apps for Salesforce teams. Email us if there's a problem you'd like solved.</p>
-          <span class="more">In development</span>
-        </div>
-        <div class="feature-item app-card soon">
-          <span class="tag">iPhone</span>
+        <div class="piece reveal d1">
+          <span class="num">N° 02</span>
+          <span class="plat">iPhone</span>
           <h3>Remorrow</h3>
-          <p>Share it, remember it. Turns texts and screenshots into calendar events, reminders and return-deadline alerts that you review before saving. Private, with everything kept on your phone.</p>
-          <span class="more">Coming soon to the App Store</span>
+          <p>Share it. Remember it. Turns texts and screenshots into calendar events, reminders and return deadlines, reviewed by you before anything is saved. Private, and kept on your phone.</p>
+          <span class="status">Coming soon to the App Store</span>
+        </div>
+        <div class="piece soon reveal d2">
+          <span class="num">N° 03</span>
+          <span class="plat">Salesforce &nbsp;·&nbsp; iPhone</span>
+          <h3>Forthcoming</h3>
+          <p>More apps for Salesforce and the App Store are in development. If there's a problem you'd like solved, we'd like to hear it.</p>
+          <span class="status">In the atelier</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block alt" id="ardivo">
-    <div class="inner">
-      <span class="eyebrow">Ardivo · Coming soon to Salesforce AppExchange</span>
-      <h2>Ardivo: the archive of truth for Salesforce</h2>
-      <p class="lead">Records change. Letters get regenerated, templates get edited, and field history only keeps so much. Ardivo saves a sealed PDF snapshot of a record when it reaches the moment that matters, such as a decision letter, a quote, or a disclosure. Months later you can prove exactly what someone was shown.</p>
-
-      <div class="steps">
-        <div class="step"><h3>Choose the moment</h3><p>Pick an object and a condition, like "Status becomes Sent". No code needed.</p></div>
-        <div class="step"><h3>Ardivo seals it</h3><p>A PDF of the record is saved to the record with a SHA-256 fingerprint. It can't be edited or quietly replaced.</p></div>
-        <div class="step"><h3>Prove it later</h3><p>Verify any snapshot in one click. You can also give an auditor a fingerprint manifest to check on their own.</p></div>
+  <!-- ARDIVO -->
+  <section class="feature" id="ardivo">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow reveal">N° 01 &nbsp;·&nbsp; Ardivo for Salesforce</span>
+        <h2 class="reveal d1">The archive of <em>truth.</em></h2>
+        <p class="lede reveal d2">Records change. Letters are regenerated, templates are edited, and field history only remembers so much. Ardivo keeps a sealed PDF of a record at the moment that matters, so months later you can prove exactly what someone was shown.</p>
+        <ol class="steps reveal d3">
+          <li><span class="n">i.</span><div><h4>Choose the moment</h4><p>Pick an object and a condition, like "Status becomes Sent." No code required.</p></div></li>
+          <li><span class="n">ii.</span><div><h4>Ardivo seals it</h4><p>A PDF is saved to the record with a SHA-256 fingerprint. It cannot be edited or quietly replaced.</p></div></li>
+          <li><span class="n">iii.</span><div><h4>Prove it, anytime</h4><p>Verify any snapshot in one click, or give an auditor a fingerprint manifest to check on their own.</p></div></li>
+        </ol>
+        <div class="tags reveal">
+          <span>Runs inside your org</span><span>Seals past records too</span><span>Agentforce actions</span><span>Free</span>
+        </div>
       </div>
 
-      <div class="feature-list" style="margin-top:34px">
-        <div class="feature-item"><h3>Native and private</h3><p>Runs entirely inside your Salesforce org. Your data never leaves it.</p></div>
-        <div class="feature-item"><h3>Covers the past too</h3><p>Seals records that already match a new rule, newest first, in the background.</p></div>
-        <div class="feature-item"><h3>Works with Agentforce</h3><p>Includes actions to take, verify, and list snapshots from flows and AI agents.</p></div>
-      </div>
-
-      <div class="pill-row">
-        <span class="pill">Free</span>
-        <span class="pill">Decision letters</span>
-        <span class="pill">Quotes and offers</span>
-        <span class="pill">Disclosures and consents</span>
-        <span class="pill">Receipts</span>
-        <span class="pill">Audit readiness</span>
+      <div class="cert-stage reveal d2" aria-hidden="true">
+        <div class="cert">
+          <div class="c-eyebrow">Sealed snapshot</div>
+          <h5>Admission decision letter</h5>
+          <div class="row"><span>Record</span><span>Application · A-10482</span></div>
+          <div class="row"><span>Sealed</span><span>Mar 14, 2026 · 9:02 AM</span></div>
+          <div class="row"><span>Rule</span><span>Status becomes Sent</span></div>
+          <div class="row"><span>Status</span><span style="color:#5b7a3a">Verified, unchanged</span></div>
+          <div class="hash"><b>SHA-256 fingerprint</b>9f2c4e81a07d3b6f5e19c8a2d4470b3e6a1f9d0c72e85b4a3d6f1c09e7b2a854</div>
+          <svg class="seal" viewBox="0 0 140 140">
+            <defs>
+              <radialGradient id="sg" cx="40%" cy="35%" r="70%">
+                <stop offset="0" stop-color="#f1dca6"/><stop offset=".55" stop-color="#c9a96e"/><stop offset="1" stop-color="#8a6a32"/>
+              </radialGradient>
+              <path id="arc" d="M70,70 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/>
+            </defs>
+            <circle cx="70" cy="70" r="66" fill="url(#sg)"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="#7a5c28" stroke-width=".8" opacity=".6"/>
+            <g class="ring">
+              <text font-family="Inter, sans-serif" font-size="8.4" letter-spacing="3.2" fill="#5a4218">
+                <textPath href="#arc">ARDIVO · SEALED · VERIFIED · ARDIVO · SEALED ·</textPath>
+              </text>
+            </g>
+            <circle cx="70" cy="70" r="34" fill="none" stroke="#7a5c28" stroke-width=".8" opacity=".6"/>
+            <text x="70" y="80" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="30" font-style="italic" fill="#4a3612">A</text>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="services">
-    <div class="inner">
-      <span class="eyebrow">AI Solutions</span>
-      <h2>Custom AI automation for your business</h2>
-      <p class="lead">We build tailored GPT-powered tools that solve real problems, from customer questions to workflow automation.</p>
-      <div class="feature-list">
-        <div class="feature-item"><h3>Support chatbots</h3><p>GPT-based assistants that answer the way your team would.</p></div>
-        <div class="feature-item"><h3>Summaries</h3><p>Automated email, document and intake-form summarization.</p></div>
-        <div class="feature-item"><h3>Workflow automation</h3><p>CRM updates, lead routing, reports and system integrations.</p></div>
+  <!-- ATELIER -->
+  <section id="atelier">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow reveal">The atelier</span>
+          <h2 class="reveal d1">AI, <em>made to measure</em></h2>
+        </div>
+        <p class="reveal d2">Beyond our own apps, we build tailored AI solutions for businesses. They fit the way your team already works, rather than the other way around.</p>
+      </div>
+      <div class="atelier-grid">
+        <div class="craft reveal"><span class="roman">I.</span><h3>Conversational agents</h3><p>Support assistants that answer in your voice, grounded in your own content and policies.</p></div>
+        <div class="craft reveal d1"><span class="roman">II.</span><h3>Intelligent summaries</h3><p>Email, documents and intake forms condensed into what matters, in seconds.</p></div>
+        <div class="craft reveal d2"><span class="roman">III.</span><h3>Workflow automation</h3><p>CRM updates, lead routing, reporting and integrations that run quietly in the background.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block alt" id="demo">
-    <div class="inner">
-      <h2 style="text-align:center">Try a chatbot</h2>
-      <p class="instruction">See how a Herava AI chatbot answers using your company name and service. Add your website to ground the answers in real content.</p>
-      <div class="chatbot-demo">
-        <label for="company">Company name</label>
-        <input type="text" id="company" placeholder="e.g. Swift Clothing Co." />
-        <label for="service">Service offered</label>
-        <input type="text" id="service" placeholder="e.g. custom t-shirts" />
-        <label for="website">Company website (optional)</label>
-        <input type="text" id="website" placeholder="e.g. https://swiftclothing.com" />
-        <label for="userMessage">Your message</label>
-        <input type="text" id="userMessage" placeholder="e.g. Do you ship internationally?" />
-        <button class="cta" id="ask" type="button">Ask</button>
+  <!-- PREVIEW -->
+  <section class="preview" id="preview">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow reveal">Private preview</span>
+        <h2 class="reveal d1">Try an <em>agent</em></h2>
+        <p class="lede reveal d2">Tell us your company name and what you offer, then ask a question the way a customer would. Add your website to ground the answers in your real content. Please don't enter personal or confidential information.</p>
+      </div>
+      <div class="console reveal d2">
+        <div class="fields">
+          <label class="field"><span>Company name</span><input type="text" id="company" placeholder="Swift Clothing Co." /></label>
+          <label class="field"><span>Service offered</span><input type="text" id="service" placeholder="Custom t-shirts" /></label>
+          <label class="field full"><span>Website (optional)</span><input type="text" id="website" placeholder="https://swiftclothing.com" /></label>
+          <label class="field full"><span>Your question</span><input type="text" id="userMessage" placeholder="Do you ship internationally?" /></label>
+        </div>
+        <button class="btn" id="ask" type="button">Ask <span class="arrow">&rarr;</span></button>
         <div id="chat" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="contact">
-    <div class="inner">
-      <h2 style="text-align:center">Contact us</h2>
-      <p class="instruction">Questions about Ardivo, support, or a custom build? Email us and we'll reply within one business day.</p>
-      <div class="contact-card">
-        <dl>
-          <dt>Company</dt><dd>Herava AI</dd>
-          <dt>Email</dt><dd><a href="mailto:komail@heravaai.com">komail@heravaai.com</a></dd>
-          <dt>Address</dt><dd>220070 CofC Complex<br>Charleston, SC 29424<br>United States</dd>
-        </dl>
-        <a class="cta" href="mailto:komail@heravaai.com?subject=Hello%20Herava%20AI">Email us</a>
-      </div>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow reveal">Contact</span>
+      <h2 class="reveal d1">Begin a <em>conversation.</em></h2>
+      <a class="mail reveal d2" href="mailto:komail@heravaai.com?subject=Hello%20Herava%20AI">komail@heravaai.com</a>
+      <dl class="details reveal d3">
+        <div><dt>Company</dt><dd>Herava AI</dd></div>
+        <div><dt>Address</dt><dd>220070 CofC Complex<br>Charleston, SC 29424<br>United States</dd></div>
+        <div><dt>Support</dt><dd>Ardivo, Remorrow and custom work.<br>Replies within one business day.</dd></div>
+      </dl>
     </div>
   </section>
 
   <footer>
-    <div class="inner">
-      <div>
-        <strong>Herava AI</strong><br>
-        220070 CofC Complex, Charleston, SC 29424, United States<br>
-        <a href="mailto:komail@heravaai.com">komail@heravaai.com</a>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="#c9a96e" stroke-width="1"/><text x="20" y="27.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="#e6d3a8">H</text></svg>
+          <span>Herava<small>AI</small></span>
+        </a>
+        <nav>
+          <a href="#collection">Apps</a>
+          <a href="privacy">Privacy</a>
+          <a href="#contact">Support</a>
+        </nav>
       </div>
-      <div>
-        <a href="#products">Apps</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="#contact">Support</a>
-        <br>&copy; 2026 Herava AI. All rights reserved.
-      </div>
+      <p class="legal">
+        &copy; 2026 Herava AI. All rights reserved. &nbsp;·&nbsp; 220070 CofC Complex, Charleston, SC 29424, United States &nbsp;·&nbsp; komail@heravaai.com<br>
+        Salesforce, AppExchange and Agentforce are trademarks of Salesforce, Inc. App Store is a service mark of Apple Inc. Ardivo is built for Salesforce by Herava AI. Herava AI is not affiliated with or endorsed by Salesforce, Inc. or Apple Inc.
+      </p>
     </div>
-    <p class="legal">Salesforce, AppExchange and Agentforce are trademarks of Salesforce, Inc. Ardivo is built for Salesforce by Herava AI. App Store is a service mark of Apple Inc. Herava AI is not affiliated with or endorsed by Salesforce, Inc. or Apple Inc.</p>
   </footer>
 
   <script>
+    // Header background after scrolling
+    const bar = document.getElementById("top-bar");
+    const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Agent preview
     function bubble(chat, text, cls) {
       const div = document.createElement("div");
-      div.className = "chat-bubble " + cls;
+      div.className = "bubble " + cls;
       div.textContent = text;
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
       return div;
     }
-
-    async function sendToGPT() {
-      const company = document.getElementById("company").value.trim();
-      const service = document.getElementById("service").value.trim();
-      const website = document.getElementById("website").value.trim();
-      const userMessage = document.getElementById("userMessage").value.trim();
+    async function ask() {
+      const v = id => document.getElementById(id).value.trim();
+      const company = v("company"), service = v("service"), website = v("website"), userMessage = v("userMessage");
       const chat = document.getElementById("chat");
-
       if (!company || !service || !userMessage) {
-        bubble(chat, "Please fill in the company name, service and your message.", "bot");
+        bubble(chat, "Please add your company name, service and a question.", "bot");
         return;
       }
-
       bubble(chat, userMessage, "user");
-      const loader = bubble(chat, "Typing...", "bot loading");
-
+      const loader = bubble(chat, "Composing a reply…", "bot loading");
       try {
         const res = await fetch("https://heravaai-landing.onrender.com/chat", {
           method: "POST",
@@ -305,17 +508,14 @@
         });
         const data = await res.json();
         loader.remove();
-        bubble(chat, data.reply || "Sorry, no answer came back. Please try again.", "bot");
+        bubble(chat, data.reply || "No answer came back. Please try again.", "bot");
       } catch (err) {
         loader.remove();
-        bubble(chat, "Something went wrong. Please try again later.", "bot");
+        bubble(chat, "The preview is resting right now. Please try again shortly.", "bot");
       }
     }
-
-    document.getElementById("ask").addEventListener("click", sendToGPT);
-    document.getElementById("userMessage").addEventListener("keydown", e => {
-      if (e.key === "Enter") sendToGPT();
-    });
+    document.getElementById("ask").addEventListener("click", ask);
+    document.getElementById("userMessage").addEventListener("keydown", e => { if (e.key === "Enter") ask(); });
   </script>
 </body>
 </html>
