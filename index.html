@@ -3,273 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Herava AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <title>Herava AI | AI solutions and apps</title>
+  <meta name="description" content="Herava AI builds AI solutions and apps for businesses, including Ardivo, a free app for Salesforce that seals tamper-evident PDF snapshots of records." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="Heravaailogo.png">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', sans-serif;
-    }
-    body {
-      background: #fdf8f2;
-      color: #111;
-      line-height: 1.6;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #fdf8f2; color: #111; line-height: 1.6; }
+    a { color: #1a73e8; }
+
     header {
-      position: sticky;
-      top: 0;
-      background: #fff;
-      padding: 20px 40px;
+      position: sticky; top: 0; z-index: 999;
+      background: #fff; padding: 16px 40px;
       box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 999;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
     }
-    nav a {
-      margin-left: 30px;
-      color: #222;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    nav a:hover {
-      color: #1a73e8;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111; }
+    .brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .brand span { font-size: 22px; font-weight: 700; }
+    nav a { margin-left: 26px; color: #222; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #1a73e8; }
+
     .hero {
-      padding: 100px 40px 60px;
+      padding: 100px 40px 70px;
       background: linear-gradient(135deg, #0f0f0f, #1e1e1e);
-      color: #fff;
-      text-align: center;
+      color: #fff; text-align: center;
     }
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 20px;
-    }
-    .hero p {
-      font-size: 18px;
-      max-width: 700px;
-      margin: 0 auto 30px;
-    }
+    .hero h1 { font-size: 48px; line-height: 1.15; margin-bottom: 20px; }
+    .hero p { font-size: 18px; max-width: 720px; margin: 0 auto 30px; color: #ddd; }
+    .hero .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
     .cta {
-      background: #1a73e8;
-      padding: 15px 30px;
-      color: #fff;
-      font-weight: bold;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
-      margin-top: 20px;
+      display: inline-block; background: #1a73e8; padding: 15px 30px;
+      color: #fff; font-weight: 600; border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none; transition: background 0.3s;
     }
-    .cta:hover {
-      background: #125ac4;
+    .cta:hover { background: #125ac4; }
+    .cta.ghost { background: transparent; border: 1px solid #555; }
+    .cta.ghost:hover { background: #2a2a2a; }
+
+    section.block { padding: 70px 40px; }
+    section.block.alt { background: #fff; }
+    .inner { max-width: 1100px; margin: 0 auto; }
+    h2 { font-size: 36px; margin-bottom: 14px; color: #222; line-height: 1.2; }
+    .lead { font-size: 18px; color: #444; max-width: 760px; margin-bottom: 30px; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #1a73e8; margin-bottom: 10px;
     }
-    .features, .demo, .build {
-      padding: 60px 40px;
-      background: #fdf8f2;
-    }
-    .features h2, .demo h2, .build h2 {
-      font-size: 36px;
-      margin-bottom: 20px;
-      color: #222;
-    }
-    .feature-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      margin-top: 20px;
-    }
+
+    .feature-list { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
     .feature-item {
-      flex: 1 1 300px;
-      background: #fff;
-      padding: 20px;
-      border-radius: 16px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-      transition: transform 0.3s;
+      flex: 1 1 300px; background: #fff; padding: 24px; border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); transition: transform 0.3s;
     }
-    .feature-item:hover {
-      transform: translateY(-5px);
+    .alt .feature-item { background: #fdf8f2; }
+    .feature-item:hover { transform: translateY(-4px); }
+    .feature-item h3 { font-size: 18px; margin-bottom: 6px; }
+    .feature-item p { color: #444; font-size: 15px; }
+
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 30px; }
+    .step { position: relative; padding: 24px 24px 24px 70px; background: #fdf8f2; border-radius: 16px; }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 22px; top: 22px; width: 32px; height: 32px; border-radius: 50%;
+      background: #1a73e8; color: #fff; font-weight: 700; display: grid; place-items: center;
     }
+    .step h3 { font-size: 17px; margin-bottom: 4px; }
+    .step p { color: #444; font-size: 15px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .pill { background: #e8f0fe; color: #174ea6; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px; }
+
+    a.app-card { text-decoration: none; color: inherit; }
+    .app-card { display: flex; flex-direction: column; gap: 6px; }
+    .app-card .tag { font-size: 12px; font-weight: 600; color: #1a73e8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .app-card .more { margin-top: auto; padding-top: 10px; font-weight: 600; color: #1a73e8; font-size: 14px; }
+    .app-card.soon { opacity: 0.85; }
+    .app-card.soon .more { color: #888; }
+
+    .instruction { text-align: center; font-size: 16px; color: #555; margin-bottom: 20px; }
+
     .chatbot-demo {
-      margin-top: 30px;
-      background: #fff;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 30px auto 0; background: #fff; padding: 30px; border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); max-width: 600px;
     }
-    .chatbot-demo label {
-      font-weight: 600;
-      display: block;
-      margin-top: 15px;
-    }
+    .chatbot-demo label { font-weight: 600; display: block; margin-top: 15px; }
     .chatbot-demo input {
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      padding: 12px;
-      width: 100%;
-      margin-top: 8px;
-      margin-bottom: 16px;
+      border: 1px solid #ccc; border-radius: 10px; padding: 12px; width: 100%;
+      margin-top: 8px; margin-bottom: 16px; font-size: 16px;
     }
-    .chatbot-demo #chat {
-      margin-top: 20px;
-      background: #f0f0f0;
-      padding: 15px;
-      border-radius: 10px;
-      min-height: 120px;
-      max-height: 300px;
-      overflow-y: auto;
+    #chat {
+      margin-top: 20px; background: #f0f0f0; padding: 15px; border-radius: 10px;
+      min-height: 120px; max-height: 300px; overflow-y: auto;
     }
-    .chat-bubble {
-      margin: 10px 0;
-      padding: 12px 15px;
-      background: #e3eaf8;
-      border-radius: 12px;
-      max-width: 90%;
+    .chat-bubble { margin: 10px 0; padding: 12px 15px; border-radius: 12px; max-width: 90%; }
+    .chat-bubble.user { background: #d1ffe6; text-align: right; margin-left: auto; }
+    .chat-bubble.bot { background: #fff; text-align: left; margin-right: auto; }
+    .loading { font-style: italic; color: #888; }
+
+    .contact-card {
+      max-width: 640px; margin: 10px auto 0; background: #fff; padding: 34px;
+      border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
-    .chat-bubble.user {
-      background: #d1ffe6;
-      text-align: right;
-      margin-left: auto;
-    }
-    .chat-bubble.bot {
-      background: #f0f0f0;
-      text-align: left;
-      margin-right: auto;
-    }
-    .loading {
-      text-align: center;
-      font-style: italic;
-      color: #888;
-    }
-    .instruction {
-      text-align: center;
-      font-size: 16px;
-      color: #555;
-      margin-bottom: 20px;
-    }
-    footer {
-      text-align: center;
-      padding: 30px;
-      background: #eee;
-      font-size: 14px;
-      color: #666;
-    }
-    form {
-      max-width: 600px;
-      margin: 20px auto 0;
-      background: #fff;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-    form input, form textarea {
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 16px;
-      width: 100%;
-      margin-top: 12px;
-      margin-bottom: 16px;
-    }
-    form button {
-      margin-top: 10px;
+    .contact-card dl { display: grid; grid-template-columns: 110px 1fr; gap: 12px 16px; margin-bottom: 24px; }
+    .contact-card dt { font-weight: 600; color: #555; }
+    .contact-card dd { color: #111; }
+
+    footer { padding: 34px 40px; background: #eee; font-size: 14px; color: #555; }
+    footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    footer a { color: #333; margin-right: 18px; }
+    .legal { max-width: 1100px; margin: 18px auto 0; font-size: 12px; color: #777; }
+
+    @media (max-width: 720px) {
+      header { padding: 14px 20px; flex-direction: column; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+      nav a { margin: 0; }
+      .feature-item { flex-basis: 100%; }
+      .hero { padding: 70px 22px 50px; }
+      .hero h1 { font-size: 34px; }
+      section.block { padding: 50px 22px; }
+      h2 { font-size: 28px; }
+      .contact-card dl { grid-template-columns: 1fr; gap: 2px 0; }
+      .contact-card dd { margin-bottom: 10px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h2>Herava AI</h2>
+    <a class="brand" href="#top"><img src="Heravaailogo.png" alt=""><span>Herava AI</span></a>
     <nav>
-      <a href="#features">Features</a>
+      <a href="#products">Apps</a>
+      <a href="#services">AI Solutions</a>
       <a href="#demo">Demo</a>
-      <a href="#build">Build with Us</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <h1>Smarter Automation for SMBs</h1>
-    <p>Herava AI builds tailored GPT-powered solutions to solve real problems — from customer questions to workflow automation.</p>
-    <button class="cta" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">Contact Us</button>
-  </section>
-
-  <section class="features" id="features">
-    <h2>What We Offer</h2>
-    <div class="feature-list">
-      <div class="feature-item">GPT-based support chatbots that sound like you</div>
-      <div class="feature-item">Automated email and document summarization</div>
-      <div class="feature-item">Workflow automation: CRM, lead gen, and more</div>
-      <div class="feature-item">Custom APIs and seamless system integrations</div>
+  <section class="hero" id="top">
+    <h1>AI solutions and apps that do real work</h1>
+    <p>Herava AI builds custom AI automation for businesses and ships apps on the platforms they already use, starting with Salesforce.</p>
+    <div class="buttons">
+      <a class="cta" href="#products">See our apps</a>
+      <a class="cta ghost" href="#contact">Contact us</a>
     </div>
   </section>
 
-  <section class="demo" id="demo">
-    <h2>Try It Live</h2>
-    <p class="instruction">Here you can see how Herava AI chatbots can respond using your company name and service. Optionally, add your website URL to enhance answers with real content.</p>
-    <div class="chatbot-demo">
-      <label for="company">Company Name:</label>
-      <input type="text" id="company" placeholder="e.g. Swift Clothing Co." />
-      <label for="service">Service Offered:</label>
-      <input type="text" id="service" placeholder="e.g. custom t-shirts" />
-      <label for="website">Company Website (optional):</label>
-      <input type="text" id="website" placeholder="e.g. https://swiftclothing.com" />
-      <label for="userMessage">Your Message:</label>
-      <input type="text" id="userMessage" placeholder="e.g. Do you ship internationally?" />
-      <button class="cta" onclick="sendToGPT()">Ask</button>
-      <div id="chat"></div>
+  <section class="block" id="products">
+    <div class="inner">
+      <span class="eyebrow">Apps</span>
+      <h2>Our apps</h2>
+      <p class="lead">Focused tools that solve one problem well, built natively for the platform they run on.</p>
+      <div class="feature-list">
+        <a class="feature-item app-card" href="#ardivo">
+          <span class="tag">Salesforce · Free</span>
+          <h3>Ardivo</h3>
+          <p>Seals a tamper-evident PDF of a record the moment it matters, so you can prove what was sent and when.</p>
+          <span class="more">Learn more &rarr;</span>
+        </a>
+        <div class="feature-item app-card soon">
+          <span class="tag">Salesforce</span>
+          <h3>More apps for Salesforce</h3>
+          <p>We're building more apps for Salesforce teams. Email us if there's a problem you'd like solved.</p>
+          <span class="more">In development</span>
+        </div>
+        <div class="feature-item app-card soon">
+          <span class="tag">iPhone and iPad</span>
+          <h3>Mobile apps</h3>
+          <p>Apps for the App Store are on our roadmap.</p>
+          <span class="more">Planned</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="build" id="build">
-    <h2>Build with Us</h2>
-    <div class="feature-list">
-      <div class="feature-item">Automate support for a clothing store</div>
-      <div class="feature-item">Auto-generate weekly sales reports</div>
-      <div class="feature-item">Summarize client intake forms in seconds</div>
+  <section class="block alt" id="ardivo">
+    <div class="inner">
+      <span class="eyebrow">Ardivo · Coming soon to Salesforce AppExchange</span>
+      <h2>Ardivo: the archive of truth for Salesforce</h2>
+      <p class="lead">Records change. Letters get regenerated, templates get edited, and field history only keeps so much. Ardivo saves a sealed PDF snapshot of a record when it reaches the moment that matters, such as a decision letter, a quote, or a disclosure. Months later you can prove exactly what someone was shown.</p>
+
+      <div class="steps">
+        <div class="step"><h3>Choose the moment</h3><p>Pick an object and a condition, like "Status becomes Sent". No code needed.</p></div>
+        <div class="step"><h3>Ardivo seals it</h3><p>A PDF of the record is saved to the record with a SHA-256 fingerprint. It can't be edited or quietly replaced.</p></div>
+        <div class="step"><h3>Prove it later</h3><p>Verify any snapshot in one click. You can also give an auditor a fingerprint manifest to check on their own.</p></div>
+      </div>
+
+      <div class="feature-list" style="margin-top:34px">
+        <div class="feature-item"><h3>Native and private</h3><p>Runs entirely inside your Salesforce org. Your data never leaves it.</p></div>
+        <div class="feature-item"><h3>Covers the past too</h3><p>Seals records that already match a new rule, newest first, in the background.</p></div>
+        <div class="feature-item"><h3>Works with Agentforce</h3><p>Includes actions to take, verify, and list snapshots from flows and AI agents.</p></div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill">Free</span>
+        <span class="pill">Decision letters</span>
+        <span class="pill">Quotes and offers</span>
+        <span class="pill">Disclosures and consents</span>
+        <span class="pill">Receipts</span>
+        <span class="pill">Audit readiness</span>
+      </div>
     </div>
   </section>
 
-  <section class="features" id="contact">
-    <h2>Let’s Talk</h2>
-    <p class="instruction">We’re currently offering early-access builds with full customization and onboarding. Reach out to see what we can do for your business.</p>
-    <form action="mailto:mkomail2004@gmail.com" method="post" enctype="text/plain">
-      <input type="text" name="name" placeholder="Your Name" required />
-      <input type="email" name="email" placeholder="Your Email" required />
-      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-      <button class="cta" type="submit">Send Email</button>
-    </form>
+  <section class="block" id="services">
+    <div class="inner">
+      <span class="eyebrow">AI Solutions</span>
+      <h2>Custom AI automation for your business</h2>
+      <p class="lead">We build tailored GPT-powered tools that solve real problems, from customer questions to workflow automation.</p>
+      <div class="feature-list">
+        <div class="feature-item"><h3>Support chatbots</h3><p>GPT-based assistants that answer the way your team would.</p></div>
+        <div class="feature-item"><h3>Summaries</h3><p>Automated email, document and intake-form summarization.</p></div>
+        <div class="feature-item"><h3>Workflow automation</h3><p>CRM updates, lead routing, reports and system integrations.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="demo">
+    <div class="inner">
+      <h2 style="text-align:center">Try a chatbot</h2>
+      <p class="instruction">See how a Herava AI chatbot answers using your company name and service. Add your website to ground the answers in real content.</p>
+      <div class="chatbot-demo">
+        <label for="company">Company name</label>
+        <input type="text" id="company" placeholder="e.g. Swift Clothing Co." />
+        <label for="service">Service offered</label>
+        <input type="text" id="service" placeholder="e.g. custom t-shirts" />
+        <label for="website">Company website (optional)</label>
+        <input type="text" id="website" placeholder="e.g. https://swiftclothing.com" />
+        <label for="userMessage">Your message</label>
+        <input type="text" id="userMessage" placeholder="e.g. Do you ship internationally?" />
+        <button class="cta" id="ask" type="button">Ask</button>
+        <div id="chat" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="inner">
+      <h2 style="text-align:center">Contact us</h2>
+      <p class="instruction">Questions about Ardivo, support, or a custom build? Email us and we'll reply within one business day.</p>
+      <div class="contact-card">
+        <dl>
+          <dt>Company</dt><dd>Herava AI</dd>
+          <dt>Email</dt><dd><a href="mailto:komail@heravaai.com">komail@heravaai.com</a></dd>
+          <dt>Address</dt><dd>{{STREET}}<br>{{CITY_STATE_ZIP}}<br>United States</dd>
+        </dl>
+        <a class="cta" href="mailto:komail@heravaai.com?subject=Hello%20Herava%20AI">Email us</a>
+      </div>
+    </div>
   </section>
 
   <footer>
-    &copy; 2025 Herava AI. All rights reserved.
+    <div class="inner">
+      <div>
+        <strong>Herava AI</strong><br>
+        {{STREET}}, {{CITY_STATE_ZIP}}, United States<br>
+        <a href="mailto:komail@heravaai.com">komail@heravaai.com</a>
+      </div>
+      <div>
+        <a href="#products">Apps</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#contact">Support</a>
+        <br>&copy; 2026 Herava AI. All rights reserved.
+      </div>
+    </div>
+    <p class="legal">Salesforce, AppExchange and Agentforce are trademarks of Salesforce, Inc. Ardivo is built for Salesforce by Herava AI. App Store is a service mark of Apple Inc. Herava AI is not affiliated with or endorsed by Salesforce, Inc. or Apple Inc.</p>
   </footer>
 
   <script>
+    function bubble(chat, text, cls) {
+      const div = document.createElement("div");
+      div.className = "chat-bubble " + cls;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      return div;
+    }
+
     async function sendToGPT() {
-      const company = document.getElementById("company").value;
-      const service = document.getElementById("service").value;
-      const website = document.getElementById("website").value;
-      const userMessage = document.getElementById("userMessage").value;
+      const company = document.getElementById("company").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const website = document.getElementById("website").value.trim();
+      const userMessage = document.getElementById("userMessage").value.trim();
       const chat = document.getElementById("chat");
 
       if (!company || !service || !userMessage) {
-        chat.innerHTML += `<div class='chat-bubble bot'>Please fill in all required fields.</div>`;
+        bubble(chat, "Please fill in the company name, service and your message.", "bot");
         return;
       }
 
-      chat.innerHTML += `<div class='chat-bubble user'>${userMessage}</div>`;
-      chat.innerHTML += `<div class='chat-bubble bot loading'>Typing...</div>`;
-
-      const bubbles = chat.querySelectorAll(".chat-bubble");
-      const loader = bubbles[bubbles.length - 1];
+      bubble(chat, userMessage, "user");
+      const loader = bubble(chat, "Typing...", "bot loading");
 
       try {
         const res = await fetch("https://heravaai-landing.onrender.com/chat", {
@@ -277,16 +303,19 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ company, service, userMessage, website })
         });
-
         const data = await res.json();
         loader.remove();
-        chat.innerHTML += `<div class='chat-bubble bot'>${data.reply}</div>`;
-        chat.scrollTop = chat.scrollHeight;
+        bubble(chat, data.reply || "Sorry, no answer came back. Please try again.", "bot");
       } catch (err) {
         loader.remove();
-        chat.innerHTML += `<div class='chat-bubble bot'>Something went wrong. Please try again later.</div>`;
+        bubble(chat, "Something went wrong. Please try again later.", "bot");
       }
     }
+
+    document.getElementById("ask").addEventListener("click", sendToGPT);
+    document.getElementById("userMessage").addEventListener("keydown", e => {
+      if (e.key === "Enter") sendToGPT();
+    });
   </script>
 </body>
 </html>
