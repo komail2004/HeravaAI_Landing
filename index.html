@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Herava AI | AI solutions and apps</title>
-  <meta name="description" content="Herava AI builds AI solutions and apps for businesses, including Ardivo, a free app for Salesforce that seals tamper-evident PDF snapshots of records, and Remorrow for iPhone." />
+  <meta name="description" content="Herava AI builds AI solutions and apps for businesses, including Ardivo, an app for Salesforce that seals tamper-evident PDF snapshots of records, and Remorrow for iPhone." />
   <meta name="theme-color" content="#0b0a09" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,6 +170,34 @@
     .seal { position: absolute; right: -34px; bottom: -40px; width: 140px; height: 140px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
     .seal .ring { animation: spin 40s linear infinite; transform-origin: 70px 70px; }
 
+    /* Waitlist */
+    .waitlist { padding: 150px 0; }
+    .waitlist .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: start; }
+    .waitlist h2 { font-size: clamp(44px, 5vw, 76px); margin: 22px 0 24px; }
+    .waitlist .lede { color: var(--muted); font-size: 16px; max-width: 440px; }
+    .waitlist .perks { list-style: none; margin-top: 34px; border-top: 1px solid var(--line-soft); }
+    .waitlist .perks li { padding: 16px 0; border-bottom: 1px solid var(--line-soft); color: var(--muted); font-size: 15px; display: flex; gap: 16px; }
+    .waitlist .perks li::before { content: "◆"; color: var(--gold); font-size: 9px; margin-top: 7px; }
+    .wl-form { border: 1px solid var(--line); background: var(--bg-2); padding: 44px; }
+    .wl-form .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .field select {
+      width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); color: var(--ivory);
+      font-family: var(--sans); font-size: 16px; font-weight: 300; padding: 8px 0 10px; outline: none; appearance: none; border-radius: 0;
+      background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+      background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+    }
+    .field select:focus { border-color: var(--gold); }
+    .field select option { background: var(--bg-2); color: var(--ivory); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .wl-note { margin-top: 18px; font-size: 12px; color: var(--dim); }
+    .wl-note a { color: var(--muted); text-decoration: underline; }
+    .wl-msg { margin-top: 18px; font-size: 14px; min-height: 22px; }
+    .wl-msg.err { color: #d99a84; }
+    .wl-done { text-align: center; padding: 30px 10px; }
+    .wl-done h3 { font-size: 44px; margin: 18px 0 12px; }
+    .wl-done p { color: var(--muted); }
+    .btn[disabled] { opacity: .6; cursor: wait; }
+
     /* Atelier */
     .atelier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
     .craft { padding: 48px 40px 10px 0; }
@@ -239,7 +267,9 @@
       nav a:not(.btn) { display: none; }
       .rings { width: 360px; height: 360px; right: -120px; opacity: .35; }
       section { padding: 110px 0; }
-      .head, .feature .grid, .preview .grid { grid-template-columns: 1fr; gap: 50px; }
+      .head, .feature .grid, .preview .grid, .waitlist .grid { grid-template-columns: 1fr; gap: 50px; }
+      .wl-form { padding: 30px 22px; }
+      .wl-form .fields { grid-template-columns: 1fr; }
       .head p { justify-self: start; }
       .collection, .atelier-grid { grid-template-columns: 1fr; }
       .piece { border-right: 0; border-bottom: 1px solid var(--line-soft); min-height: 0; padding: 46px 6px; }
@@ -269,6 +299,7 @@
         <a href="#collection">Apps</a>
         <a href="#ardivo">Ardivo</a>
         <a href="#atelier">AI Solutions</a>
+        <a href="#waitlist">Early access</a>
         <a class="btn ghost" href="#contact">Contact</a>
       </nav>
     </div>
@@ -325,10 +356,10 @@
       <div class="collection">
         <a class="piece reveal" href="#ardivo">
           <span class="num">N° 01</span>
-          <span class="plat">Salesforce &nbsp;·&nbsp; Free</span>
+          <span class="plat">Salesforce &nbsp;·&nbsp; Early access</span>
           <h3>Ardivo</h3>
           <p>The archive of truth. Seals a tamper-evident PDF of a record at the moment it matters, so you can always prove what was sent, and when.</p>
-          <span class="status">Coming soon to AppExchange <span>&rarr;</span></span>
+          <span class="status">Coming soon to AgentExchange <span>&rarr;</span></span>
         </a>
         <div class="piece reveal d1">
           <span class="num">N° 02</span>
@@ -360,8 +391,9 @@
           <li><span class="n">ii.</span><div><h4>Ardivo seals it</h4><p>A PDF is saved to the record with a SHA-256 fingerprint. It cannot be edited or quietly replaced.</p></div></li>
           <li><span class="n">iii.</span><div><h4>Prove it, anytime</h4><p>Verify any snapshot in one click, or give an auditor a fingerprint manifest to check on their own.</p></div></li>
         </ol>
+        <a class="btn reveal" href="#waitlist" style="margin-top:40px">Join the early-access list <span class="arrow">&rarr;</span></a>
         <div class="tags reveal">
-          <span>Runs inside your org</span><span>Seals past records too</span><span>Agentforce actions</span><span>Free</span>
+          <span>Runs inside your org</span><span>Seals past records too</span><span>Agentforce actions</span><span>Limited early access</span>
         </div>
       </div>
 
@@ -384,13 +416,58 @@
             <circle cx="70" cy="70" r="66" fill="url(#sg)"/>
             <circle cx="70" cy="70" r="58" fill="none" stroke="#7a5c28" stroke-width=".8" opacity=".6"/>
             <g class="ring">
-              <text font-family="Inter, sans-serif" font-size="8.4" letter-spacing="3.2" fill="#5a4218">
-                <textPath href="#arc">ARDIVO · SEALED · VERIFIED · ARDIVO · SEALED ·</textPath>
+              <text font-family="Inter, sans-serif" font-size="9.2" letter-spacing="3.6" fill="#5a4218">
+                <textPath href="#arc">ARDIVO · SEALED · VERIFIED · </textPath>
               </text>
             </g>
             <circle cx="70" cy="70" r="34" fill="none" stroke="#7a5c28" stroke-width=".8" opacity=".6"/>
             <text x="70" y="80" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="30" font-style="italic" fill="#4a3612">A</text>
           </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist" id="waitlist">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow reveal">Ardivo &nbsp;·&nbsp; Limited early access</span>
+        <h2 class="reveal d1">Be among the <em>first.</em></h2>
+        <p class="lede reveal d2">Ardivo is opening to a small group of Salesforce teams before it arrives on AgentExchange. Join the list and we'll reach out personally when your spot opens.</p>
+        <ul class="perks reveal d3">
+          <li>Early access before the public launch</li>
+          <li>Hands-on help setting up your first rules</li>
+          <li>A direct line to shape what Ardivo does next</li>
+        </ul>
+      </div>
+      <div class="wl-form reveal d2">
+        <form id="wl" novalidate>
+          <div class="fields">
+            <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" /></label>
+            <label class="field"><span>Work email *</span><input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@company.com" /></label>
+            <label class="field"><span>Company</span><input name="company" type="text" autocomplete="organization" maxlength="160" placeholder="Company or organization" /></label>
+            <label class="field"><span>What would you seal first?</span>
+              <select name="interest">
+                <option value="">Choose one</option>
+                <option value="offers">Offer letters</option>
+                <option value="quotes">Quotes and proposals</option>
+                <option value="disclosures">Disclosures and consents</option>
+                <option value="receipts">Receipts</option>
+                <option value="decisions">Decision letters</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+          </div>
+          <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <button class="btn" type="submit">Request early access <span class="arrow">&rarr;</span></button>
+          <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+          <p class="wl-note">We'll only use your details to contact you about Ardivo. See our <a href="privacy">privacy policy</a>.</p>
+        </form>
+        <div class="wl-done" id="wl-done" hidden>
+          <span class="eyebrow">You're on the list</span>
+          <h3>Thank <em>you.</em></h3>
+          <p>We'll be in touch at the email you gave us when your early-access spot opens.</p>
         </div>
       </div>
     </div>
@@ -464,7 +541,7 @@
       </div>
       <p class="legal">
         &copy; 2026 Herava AI. All rights reserved. &nbsp;·&nbsp; 220070 CofC Complex, Charleston, SC 29424, United States &nbsp;·&nbsp; komail@heravaai.com<br>
-        Salesforce, AppExchange and Agentforce are trademarks of Salesforce, Inc. App Store is a service mark of Apple Inc. Ardivo is built for Salesforce by Herava AI. Herava AI is not affiliated with or endorsed by Salesforce, Inc. or Apple Inc.
+        Salesforce, AgentExchange and Agentforce are trademarks of Salesforce, Inc. App Store is a service mark of Apple Inc. Ardivo is built for Salesforce by Herava AI. Herava AI is not affiliated with or endorsed by Salesforce, Inc. or Apple Inc.
       </p>
     </div>
   </footer>
@@ -480,6 +557,30 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Early-access waitlist
+    const wl = document.getElementById("wl");
+    if (wl) {
+      const msg = document.getElementById("wl-msg");
+      wl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(wl));
+        if (!/^\S+@\S+\.\S+$/.test(data.email || "")) {
+          msg.className = "wl-msg err"; msg.textContent = "Please enter a valid email address."; return;
+        }
+        data.source = location.search.slice(0, 300) || document.referrer.slice(0, 300);
+        const btn = wl.querySelector("button"); btn.disabled = true;
+        msg.className = "wl-msg"; msg.textContent = "Sending…";
+        try {
+          const res = await fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+          const out = await res.json().catch(() => ({}));
+          if (res.ok && out.ok) { wl.hidden = true; document.getElementById("wl-done").hidden = false; }
+          else { msg.className = "wl-msg err"; msg.textContent = out.error || "Something went wrong. Please email komail@heravaai.com."; }
+        } catch {
+          msg.className = "wl-msg err"; msg.textContent = "Couldn't connect. Please try again, or email komail@heravaai.com.";
+        } finally { btn.disabled = false; }
+      });
+    }
 
     // Agent preview
     function bubble(chat, text, cls) {
